@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "SeaRescue Swarm AI: communication-aware multi-agent search simulation for civilian maritime rescue"
-version: 0.1.0
-date-released: 2026-11-25
+title: "SeaRescue: how large must a maritime search area be? Drift forecast error from real ocean drifters"
+version: 0.2.0
+date-released: 2026-12-12
 type: software
 license: MIT
 repository-code: "https://github.com/MHKhan50/SeaRescue-Swarm-AI"
@@ -11,7 +11,18 @@ authors:
     given-names: Muzammal
     affiliation: "Independent researcher, Glasgow, United Kingdom"
     orcid: "https://orcid.org/0009-0001-2570-5686"
+abstract: >-
+  Drift forecast error for objects adrift at sea, measured on NOAA Global Drifter Program hourly tracks (2018-2022)
+  in the central Mediterranean, the Gulf of Mexico and the North Sea (34,511 start points; 2022 held out). Carrying
+  the current velocity forward helps for a few hours and then becomes worse than assuming no drift; a velocity whose
+  memory decays (3 to 48 hours by region) is best throughout. The 90% search radius at 72 hours is 54 km in the
+  Mediterranean but 126 km in the Gulf of Mexico, and a radius set on one sea contains only 58-61% of Gulf drifters.
+  The repository also holds a cooperative-search simulation.
 keywords:
+  - search and rescue
+  - ocean drifters
+  - drift forecasting
+  - uncertainty
   - multi-agent systems
   - search and rescue
   - simulation
