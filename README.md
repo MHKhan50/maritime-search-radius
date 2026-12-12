@@ -1,5 +1,7 @@
 # Maritime Search Radius
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25137038.svg)](https://doi.org/10.5281/zenodo.25137038)
+
 Research code for **civilian maritime search and rescue** (SAR): a real-data study of how large a search area must be
 (results below), and a simulation of cooperative search. Abstract aerial and surface
 agents search a 2D grid for drifting persons in the water under intermittent communication and limited energy. The
