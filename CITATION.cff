@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "SeaRescue: how large must a maritime search area be? Drift forecast error from real ocean drifters"
+title: "Maritime Search Radius: how large must a maritime search area be? Drift forecast error from real ocean drifters"
 version: 0.2.0
 date-released: 2026-12-12
 type: software
 license: MIT
-repository-code: "https://github.com/MHKhan50/SeaRescue-Swarm-AI"
+repository-code: "https://github.com/MHKhan50/maritime-search-radius"
 authors:
   - family-names: Hussain
     given-names: Muzammal

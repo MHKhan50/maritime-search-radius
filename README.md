@@ -1,4 +1,4 @@
-# SeaRescue Swarm AI
+# Maritime Search Radius
 
 Research code for **civilian maritime search and rescue** (SAR): a real-data study of how large a search area must be
 (results below), and a simulation of cooperative search. Abstract aerial and surface
@@ -92,11 +92,11 @@ deliberately simple baselines; operational systems (for example SAROPS or OpenDr
 ## How to cite
 
 ```bibtex
-@software{hussain2026searescue,
+@software{hussain2026maritimesearch,
   author = {Hussain, Muzammal},
-  title  = {{SeaRescue Swarm AI: communication-aware multi-agent search simulation for civilian maritime rescue}},
+  title  = {{Maritime Search Radius: how large must a search area be? Drift forecast error from real ocean drifters}},
   year   = {2026},
-  url    = {https://github.com/MHKhan50/SeaRescue-Swarm-AI}
+  url    = {https://github.com/MHKhan50/maritime-search-radius}
 }
 ```
 
