@@ -19,17 +19,10 @@ class RescueGrid:
         self.victims = set()
 
         while len(self.victims) < victim_count:
-            self.victims.add((
-                int(self.rng.integers(width)),
-                int(self.rng.integers(height))
-            ))
+            self.victims.add((int(self.rng.integers(width)), int(self.rng.integers(height))))
 
         self.found = set()
-        self.agents = [
-            Agent("drone", 0, 0),
-            Agent("drone", width - 1, 0),
-            Agent("boat", width // 2, height - 1)
-        ]
+        self.agents = [Agent("drone", 0, 0), Agent("drone", width - 1, 0), Agent("boat", width // 2, height - 1)]
 
     def move(self, agent, target):
         if not agent.active or agent.energy <= 0:

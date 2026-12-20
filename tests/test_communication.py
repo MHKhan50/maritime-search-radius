@@ -4,11 +4,7 @@ from searescue.communication import CommunicationNetwork
 
 
 def test_message_respects_delivery_delay():
-    network = CommunicationNetwork(
-        delay_steps=2,
-        packet_loss_rate=0,
-        seed=7
-    )
+    network = CommunicationNetwork(delay_steps=2, packet_loss_rate=0, seed=7)
 
     assert network.send(0, 1, {"victim": (10, 5)}, 0)
     assert network.receive(1, 1) == []
@@ -20,11 +16,7 @@ def test_message_respects_delivery_delay():
 
 
 def test_packet_loss_drops_message():
-    network = CommunicationNetwork(
-        delay_steps=1,
-        packet_loss_rate=1.0,
-        seed=7
-    )
+    network = CommunicationNetwork(delay_steps=1, packet_loss_rate=1.0, seed=7)
 
     assert not network.send(0, 1, {"victim": (10, 5)}, 0)
     assert network.receive(1, 1) == []

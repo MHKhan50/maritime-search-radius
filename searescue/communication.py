@@ -30,13 +30,15 @@ class CommunicationNetwork:
             self.messages_dropped += 1
             return False
 
-        self.pending_messages.append({
-            "sender": sender,
-            "receiver": receiver,
-            "payload": payload,
-            "sent_at": current_step,
-            "deliver_at": current_step + self.delay_steps
-        })
+        self.pending_messages.append(
+            {
+                "sender": sender,
+                "receiver": receiver,
+                "payload": payload,
+                "sent_at": current_step,
+                "deliver_at": current_step + self.delay_steps,
+            }
+        )
 
         return True
 
@@ -45,10 +47,7 @@ class CommunicationNetwork:
         remaining = []
 
         for message in self.pending_messages:
-            if (
-                message["receiver"] == receiver
-                and message["deliver_at"] <= current_step
-            ):
+            if message["receiver"] == receiver and message["deliver_at"] <= current_step:
                 delivered.append(message)
                 self.messages_delivered += 1
             else:
@@ -62,5 +61,5 @@ class CommunicationNetwork:
             "messages_attempted": self.messages_attempted,
             "messages_dropped": self.messages_dropped,
             "messages_delivered": self.messages_delivered,
-            "messages_pending": len(self.pending_messages)
+            "messages_pending": len(self.pending_messages),
         }

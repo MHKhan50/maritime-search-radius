@@ -1,5 +1,7 @@
 # Maritime Search Radius
 
+[![CI](https://github.com/MHKhan50/maritime-search-radius/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/maritime-search-radius/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25137038.svg)](https://doi.org/10.5281/zenodo.25137038)
 
 Research code for **civilian maritime search and rescue** (SAR): a real-data study of how large a search area must be
@@ -105,6 +107,16 @@ deliberately simple baselines; operational systems (for example SAROPS or OpenDr
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 
