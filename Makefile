@@ -1,7 +1,7 @@
 .PHONY: install test lint format
 
 install:
-	python -m pip install -r requirements.txt pytest
+	python -m pip install -r requirements-dev.txt
 
 test:
 	python -m pytest -q

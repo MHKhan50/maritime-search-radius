@@ -1,0 +1,6 @@
+-r requirements.txt
+# Extra packages for the research studies and tests in this repository.
+matplotlib
+pandas
+pytest
+ruff
