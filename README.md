@@ -12,36 +12,6 @@ code does not connect to or control real vehicles or vessels.
 **Research question:** how do communication reliability and energy limits change search coverage, discovery rate and
 time to discovery, and which coordination policy holds up best?
 
-## What is in the code
-
-| Module | Role |
-|---|---|
-| `searescue/environment.py` | Grid world, victim placement, agent movement and energy |
-| `searescue/coordination.py` | Sweep (lawnmower) paths divided between the team members |
-| `searescue/communication.py` | Message passing with delay and random packet loss; agents share the victims they have found |
-| `searescue/metrics.py` | Discovery rate, energy remaining |
-| `searescue/run_experiment.py` | One simulated mission |
-| `searescue/evaluate.py` | Several seeds, summary statistics |
-
-## Run
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m searescue.run_experiment                 # one mission
-python -m searescue.evaluate --seeds 1 2 3 4 5 6 7 8 9 10 --communication 0.75
-python -m pytest -q                               # 7 tests
-```
-
-## Current status
-
-With the default settings (250 steps, communication reliability 0.75) the team finds all 5 victims in every one of 10
-seeds (discovery rate 1.000, mean energy remaining 36.7). The default scenario is therefore too easy to separate
-policies: a ceiling effect, not a result. The next step is a harder benchmark (larger grids, drift, fewer steps,
-lower reliability) with a sweep over communication reliability and team size, step-to-discovery curves and
-confidence intervals across seeds, as set out in `research/PAPER_OUTLINE.md`.
-
 ## Results: how large must a search area be? (real drifter tracks)
 
 **Question.** A rescue plan starts from a last known position (LKP) and a guess of where the person or boat has
@@ -92,6 +62,36 @@ distance to the true position. 2022 is the test year; the 90% radius is the 90th
 are used. Undrogued drifters make up 80% of Gulf test cases but 10% in the Mediterranean, which explains part of the
 regional difference. The Mediterranean test year has only 5 drifters, so its intervals are wide. The forecasts are
 deliberately simple baselines; operational systems (for example SAROPS or OpenDrift) use ocean and wind models.
+
+## What is in the code
+
+| Module | Role |
+|---|---|
+| `searescue/environment.py` | Grid world, victim placement, agent movement and energy |
+| `searescue/coordination.py` | Sweep (lawnmower) paths divided between the team members |
+| `searescue/communication.py` | Message passing with delay and random packet loss; agents share the victims they have found |
+| `searescue/metrics.py` | Discovery rate, energy remaining |
+| `searescue/run_experiment.py` | One simulated mission |
+| `searescue/evaluate.py` | Several seeds, summary statistics |
+
+## Run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m searescue.run_experiment                 # one mission
+python -m searescue.evaluate --seeds 1 2 3 4 5 6 7 8 9 10 --communication 0.75
+python -m pytest -q                               # 7 tests
+```
+
+## Simulator: current status
+
+With the default settings (250 steps, communication reliability 0.75) the team finds all 5 victims in every one of 10
+seeds (discovery rate 1.000, mean energy remaining 36.7). The default scenario is therefore too easy to separate
+policies: a ceiling effect, not a result. The next step is a harder benchmark (larger grids, drift, fewer steps,
+lower reliability) with a sweep over communication reliability and team size, step-to-discovery curves and
+confidence intervals across seeds, as set out in `research/PAPER_OUTLINE.md`.
 
 ## How to cite
 
